@@ -79,3 +79,16 @@ function disableAllButtons() {
     btn.disabled = true;
   });
 }
+
+function pickRandomWord() {
+  if (remainingWords.length === 0) {
+    remainingWords = [...WORDS];
+  }
+
+  const index = Math.floor(Math.random() * remainingWords.length);
+  const word = remainingWords[index];
+
+  remainingWords.splice(index, 1);
+
+  return word.toLowerCase();
+}
