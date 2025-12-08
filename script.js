@@ -101,3 +101,21 @@ function updateUsedWordsDisplay() {
     usedWordsListEl.appendChild(li);
   });
 }
+
+function startGame() {
+  if (secretWord) {
+    usedWords.push(secretWord);
+    updateUsedWordsDisplay();
+  }
+
+  gameOver = false;
+  guessedLetters = new Set();
+  wrongGuesses = 0;
+
+  secretWord = pickRandomWord();
+
+  updateWordDisplay();
+  updateHangmanImage();
+  messageEl.textContent = "";
+  resetButtons();
+}
