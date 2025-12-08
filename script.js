@@ -178,3 +178,27 @@ function checkLoss() {
     disableAllButtons();
   }
 }
+
+// ----- EVENT LISTENERS -----
+
+playAgainBtn.addEventListener("click", startGame);
+
+window.addEventListener("keydown", (event) => {
+  if (gameOver) return;
+
+  const key = event.key.toLowerCase();
+  if (key >= "a" && key <= "z") {
+    handleGuess(key);
+  }
+});
+
+// ----- INITIALISE -----
+
+function init() {
+  createLetterButtons();
+  loadWords().then(() => {
+    startGame();
+  });
+}
+
+init();
