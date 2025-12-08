@@ -33,3 +33,19 @@ const messageEl = document.getElementById("message");
 const playAgainBtn = document.getElementById("play-again");
 const hangmanImageEl = document.getElementById("hangman-image");
 const usedWordsListEl = document.getElementById("used-words");
+
+// ----- LOAD WORDS FROM JSON -----
+
+function loadWords() {
+  return fetch("example-words.json")
+    .then((response) => response.json())
+    .then((data) => {
+      WORDS = data;
+      remainingWords = [...WORDS];
+    })
+    .catch((err) => {
+      console.error("Error loading words:", err);
+      WORDS = ["apple", "banana", "orange"];
+      remainingWords = [...WORDS];
+    });
+}
