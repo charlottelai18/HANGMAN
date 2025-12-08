@@ -170,3 +170,11 @@ function checkWin() {
     disableAllButtons();
   }
 }
+
+function checkLoss() {
+  if (wrongGuesses >= MAX_WRONG_GUESSES) {
+    messageEl.textContent = `You lost! The word was "${secretWord}".`;
+    gameOver = true;
+    disableAllButtons();
+  }
+}
