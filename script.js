@@ -119,3 +119,18 @@ function startGame() {
   messageEl.textContent = "";
   resetButtons();
 }
+
+// ----- UI UPDATES -----
+
+function updateWordDisplay() {
+  const letters = secretWord.split("");
+  const display = letters
+    .map((letter) => (guessedLetters.has(letter) ? letter : "_"))
+    .join(" ");
+
+  wordDisplayEl.textContent = display;
+}
+
+function updateHangmanImage() {
+  hangmanImageEl.src = HANGMAN_IMAGES[wrongGuesses];
+}
