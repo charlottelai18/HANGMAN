@@ -1,0 +1,35 @@
+// ----- STATE -----
+let WORDS = [];
+
+const HANGMAN_IMAGES = [
+  "images/h-0.jpg",
+  "images/h-1.jpg",
+  "images/h-2.jpg",
+  "images/h-3.jpg",
+  "images/h-4.jpg",
+  "images/h-5.jpg",
+  "images/h-6.jpg",
+  "images/h-7.jpg",
+  "images/h-8.jpg",
+  "images/h-9.jpg",
+  "images/h-10.jpg"
+];
+
+const MAX_WRONG_GUESSES = HANGMAN_IMAGES.length - 1;
+
+let secretWord = "";
+let guessedLetters = new Set();
+let wrongGuesses = 0;
+let gameOver = false;
+
+let remainingWords = [];
+let usedWords = [];
+
+// ----- DOM ELEMENTS -----
+
+const wordDisplayEl = document.getElementById("word-display");
+const letterButtonsContainer = document.getElementById("letter-buttons");
+const messageEl = document.getElementById("message");
+const playAgainBtn = document.getElementById("play-again");
+const hangmanImageEl = document.getElementById("hangman-image");
+const usedWordsListEl = document.getElementById("used-words");
