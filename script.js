@@ -134,3 +134,28 @@ function updateWordDisplay() {
 function updateHangmanImage() {
   hangmanImageEl.src = HANGMAN_IMAGES[wrongGuesses];
 }
+
+// ----- GAME LOGIC -----
+
+function handleGuess(letter) {
+  if (gameOver) return;
+  if (guessedLetters.has(letter)) return;
+
+  guessedLetters.add(letter);
+
+  const button = letterButtonsContainer.querySelector(
+    `button[data-letter="${letter}"]`
+  );
+  if (button) {
+    button.disabled = true;
+  }
+
+  if (secretWord.includes(letter)) {
+    updateWordDisplay();
+    checkWin();
+  } else {
+    wrongGuesses++;
+    updateHangmanImage();
+    checkLoss();
+  }
+}
