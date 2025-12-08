@@ -65,3 +65,17 @@ function createLetterButtons() {
     letterButtonsContainer.appendChild(btn);
   }
 }
+
+function resetButtons() {
+  const buttons = letterButtonsContainer.querySelectorAll("button");
+  buttons.forEach((btn) => {
+    btn.disabled = false;
+  });
+}
+
+function disableAllButtons() {
+  const buttons = letterButtonsContainer.querySelectorAll("button");
+  buttons.forEach((btn) => {
+    btn.disabled = true;
+  });
+}
