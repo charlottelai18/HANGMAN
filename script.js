@@ -49,3 +49,19 @@ function loadWords() {
       remainingWords = [...WORDS];
     });
 }
+
+// ----- GAME SETUP -----
+
+function createLetterButtons() {
+  const alphabet = "abcdefghijklmnopqrstuvwxyz";
+
+  for (const letter of alphabet) {
+    const btn = document.createElement("button");
+    btn.textContent = letter.toUpperCase();
+    btn.dataset.letter = letter;
+
+    btn.addEventListener("click", () => handleGuess(letter));
+
+    letterButtonsContainer.appendChild(btn);
+  }
+}
