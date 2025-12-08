@@ -92,3 +92,12 @@ function pickRandomWord() {
 
   return word.toLowerCase();
 }
+
+function updateUsedWordsDisplay() {
+  usedWordsListEl.innerHTML = "";
+  usedWords.forEach((word) => {
+    const li = document.createElement("li");
+    li.textContent = word;
+    usedWordsListEl.appendChild(li);
+  });
+}
