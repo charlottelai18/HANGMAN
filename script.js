@@ -159,3 +159,14 @@ function handleGuess(letter) {
     checkLoss();
   }
 }
+
+function checkWin() {
+  const letters = secretWord.split("");
+  const allRevealed = letters.every((letter) => guessedLetters.has(letter));
+
+  if (allRevealed) {
+    messageEl.textContent = "You win!";
+    gameOver = true;
+    disableAllButtons();
+  }
+}
